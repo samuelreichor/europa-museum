@@ -4,6 +4,9 @@ import laravel from 'laravel-vite-plugin';
 // Under DDEV, the dev server runs in the web container and is exposed on port 5173.
 const ddevUrl = process.env.DDEV_PRIMARY_URL;
 
+// Knecht previews give the dev server its own origin instead of a port on the site's host.
+const knechtUrl = process.env.KNECHT_DEV_SERVER_URL;
+
 export default defineConfig({
     plugins: [
         laravel({
@@ -20,8 +23,8 @@ export default defineConfig({
         host: '0.0.0.0',
         port: 5173,
         strictPort: true,
-        origin: `${ddevUrl.replace(/:\d+$/, '')}:5173`,
-        cors: { origin: /https?:\/\/([A-Za-z0-9\-\.]+)?(\.ddev\.site)(?::\d+)?$/ },
+        origin: knechtUrl || `${ddevUrl.replace(/:\d+$/, '')}:5173`,
+        cors: { origin: knechtUrl ? process.env.KNECHT_PREVIEW_URL : /https?:\/\/([A-Za-z0-9\-\.]+)?(\.ddev\.site)(?::\d+)?$/ },
     } : {
         watch: {
             ignored: ['**/storage/framework/views/**'],

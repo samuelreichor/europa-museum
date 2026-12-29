@@ -17,6 +17,7 @@
 /public/hot
 /public/storage
 /public/vendor/craft
+/public/vendor/craftcms
 /storage/*.key
 /storage/pail
 /vendor
